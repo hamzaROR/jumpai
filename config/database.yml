@@ -2,8 +2,6 @@ default: &default
   adapter: postgresql
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  variables:
-    statement_timeout: 5000
 
 development:
   <<: *default
@@ -21,19 +19,7 @@ test:
   host: 127.0.0.1
   port: 5432
 
-production:
-  <<: *default
-  # Render provides DATABASE_URL automatically — use that
-  url: <%= ENV["DATABASE_URL"] %>
-  # Add connection safety options for free plans
-  connect_timeout: 5
-  keepalives: 1
-  keepalives_idle: 30
-  keepalives_interval: 10
-  keepalives_count: 5
-
-# 👇 Solid Queue uses the same database on Render free tier
-queue:
+production: &production
   <<: *default
   url: <%= ENV["DATABASE_URL"] %>
 
