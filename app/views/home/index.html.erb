@@ -1,0 +1,30 @@
+<div class="d-flex align-items-center justify-content-center w-100">
+  <div class="card shadow-sm chat-card">
+    <div class="card-body text-center p-5">
+      <% if user_signed_in? %>
+        <h2 class="mb-2">Welcome back, <strong><%= current_user.email %></strong></h2>
+        <p class="text-muted mb-4">Quick actions — connect accounts and fetch data to power your AI agent.</p>
+
+        <div class="d-grid gap-2">
+          <% if current_user && !current_user.hubspot_account %>
+            <%= link_to "Connect HubSpot", hubspot_connect_path, class: "btn btn-primary btn-lg action-sm" %>
+          <% else %>
+            <span class="text-success mb-1">HubSpot connected ✅</span>
+          <% end %>
+
+          <%= button_to "Fetch Gmail & HubSpot Data", fetch_data_path, method: :post, class: "btn btn-success btn-lg action-sm" %>
+
+          <%= link_to "Open Chat Agent", chats_path, class: "btn btn-outline-primary btn-lg action-sm" %>
+        </div>
+
+        <div class="mt-4 text-muted small">
+          <p>Tip: Use the chat to ask about clients and to schedule tasks.</p>
+        </div>
+      <% else %>
+        <h2 class="mb-3">Welcome to JumpAI</h2>
+        <p class="text-muted mb-4">Sign in to connect your Gmail, Calendar and HubSpot to get started.</p>
+        <%= link_to "Sign in with Google", user_google_oauth2_omniauth_authorize_path, class: "btn btn-primary btn-lg action-sm", data: { turbo: false } %>
+      <% end %>
+    </div>
+  </div>
+</div>

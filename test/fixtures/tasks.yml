@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  task_type: MyString
+  state: MyString
+  payload: 
+  next_run_at: 2025-10-10 20:06:50
+
+two:
+  user: two
+  task_type: MyString
+  state: MyString
+  payload: 
+  next_run_at: 2025-10-10 20:06:50

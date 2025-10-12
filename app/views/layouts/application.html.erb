@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+  <head>
+    <title>JumpAI Agent</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="" crossorigin="anonymous">
+
+    <!-- Optional: Google fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- App CSS overrides -->
+    <style>
+      :root { --brand: #0d6efd; --muted: #6c757d; --bg: #f7fafc; }
+      html,body { height:100%; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: var(--bg); }
+      .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+      .main-content { flex: 1 0 auto; display:flex; align-items:center; justify-content:center; padding: 2rem; }
+      /* Chat styles */
+      .chat-card { max-width: 900px; width: 100%; }
+      .chat-box { height: 480px; overflow-y:auto; background: #ffffff; padding: 1rem; border-radius: .5rem; border: 1px solid #e6e9ee; }
+      .msg { margin-bottom: .75rem; display:flex; }
+      .msg.ai { justify-content:flex-start; }
+      .msg.user { justify-content:flex-end; }
+      .bubble { max-width: 78%; padding:.6rem .9rem; border-radius: .75rem; line-height:1.3; box-shadow: 0 1px 0 rgba(0,0,0,0.04); }
+      .bubble.ai { background:#f1f5f9; color:#0f172a; border-top-left-radius: .25rem; }
+      .bubble.user { background:var(--brand); color:#fff; border-top-right-radius: .25rem; }
+      .meta { font-size:.8rem; color:var(--muted); margin-bottom:.25rem; }
+      .input-area { margin-top: .75rem; }
+      /* Make buttons full width on mobile, inline on larger screens */
+      @media (max-width: 767px) {
+        .action-sm { width:100%; }
+      }
+    </style>
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" if Rails.env.development? %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module", defer: true %>
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom shadow-sm">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="24" height="24" rx="6" fill="#0d6efd"></rect>
+              <path d="M6 15l3-6 3 4 3-8 3 6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="h6 mb-0">JumpAI</span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navmenu">
+            <ul class="navbar-nav ms-auto align-items-center">
+              <li class="nav-item">
+                <%= link_to "Home", root_path, class: "nav-link" %>
+              </li>
+              <% if user_signed_in? %>
+                <li class="nav-item">
+                  <%= link_to "Chat", chats_path, class: "nav-link" %>
+                </li>
+                <li class="nav-item">
+                  <span class="nav-link disabled">|</span>
+                </li>
+                <li class="nav-item">
+                  <span class="nav-link text-muted small"><%= current_user.email %></span>
+                </li>
+                <li class="nav-item">
+                  <%= link_to "Logout", destroy_user_session_path, method: :delete, data: { turbo_method: :delete }, class: "btn btn-outline-danger btn-sm ms-3" %>
+                </li>
+              <% else %>
+                <li class="nav-item">
+                  <%= link_to "Sign in", user_google_oauth2_omniauth_authorize_path, class: "btn btn-primary btn-sm", data: { turbo: false } %>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <main class="main-content container">
+        <%= yield %>
+      </main>
+
+      <footer class="py-3 text-center text-muted small">
+        © <%= Time.current.year %> JumpAI — AI for Financial Advisors
+      </footer>
+    </div>
+
+    <!-- Bootstrap 5 JS (popper + bootstrap) -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="" crossorigin="anonymous"></script>
+  </body>
+</html>

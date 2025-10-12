@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  google_event_id: MyString
+  title: MyString
+  description: MyText
+  start_time: 2025-10-12 15:40:55
+  end_time: 2025-10-12 15:40:55
+  attendees: MyText
+
+two:
+  user: two
+  google_event_id: MyString
+  title: MyString
+  description: MyText
+  start_time: 2025-10-12 15:40:55
+  end_time: 2025-10-12 15:40:55
+  attendees: MyText

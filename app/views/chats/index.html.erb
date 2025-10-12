@@ -1,0 +1,120 @@
+<div class="d-flex align-items-center justify-content-center w-100">
+  <div class="card shadow-sm chat-card">
+    <div class="card-body p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">AI Financial Agent</h4>
+        <div class="text-end">
+          <small class="text-muted d-block"><%= current_user.email %></small>
+          <% if current_user.hubspot_account.present? %>
+            <small class="text-success">HubSpot connected ✅</small>
+          <% else %>
+            <%= link_to "Connect HubSpot", hubspot_connect_path, class: "text-decoration-none small" %>
+          <% end %>
+        </div>
+      </div>
+
+      <div id="chat-box" class="chat-box mb-3">
+        <% @messages.each do |msg| %>
+          <div class="msg <%= msg.role == 'assistant' ? 'ai' : 'user' %>">
+            <div class="bubble <%= msg.role == 'assistant' ? 'ai' : 'user' %>">
+              <div class="meta"><%= msg.role == 'assistant' ? 'AI' : 'You' %> • <%= msg.created_at.strftime("%b %-d, %H:%M") if msg.respond_to?(:created_at) %></div>
+              <div><%= sanitize(msg.content) %></div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="input-area">
+        <div class="row g-2">
+          <div class="col-12 col-md-9">
+            <input id="chat-input" class="form-control form-control-lg" placeholder="Ask about a client or request an action (e.g. 'Schedule meeting with Sara')" autocomplete="off" />
+          </div>
+
+          <div class="col-12 col-md-3 d-grid">
+            <button id="send-btn" class="btn btn-primary btn-lg">Send</button>
+          </div>
+        </div>
+        <div class="mt-2 d-flex justify-content-between align-items-center small text-muted">
+          <div>Proactive suggestions: “Schedule”, “Create contact”, “Summarize”</div>
+          <div id="status" class="text-end"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const chatBox = document.getElementById("chat-box")
+    const input = document.getElementById("chat-input")
+    const btn = document.getElementById("send-btn")
+    const status = document.getElementById("status")
+    const csrfToken = "<%= form_authenticity_token %>"
+
+    function scrollBottom() {
+      if (chatBox) chatBox.scrollTop = chatBox.scrollHeight
+    }
+    scrollBottom()
+
+    function appendMessage(who, text, isHtml=false) {
+      const container = document.createElement("div")
+      container.className = "msg " + (who === "AI" ? "ai" : "user")
+      const bubble = document.createElement("div")
+      bubble.className = "bubble " + (who === "AI" ? "ai" : "user")
+      const meta = document.createElement("div")
+      meta.className = "meta"
+      const now = new Date().toLocaleString()
+      meta.textContent = (who === "AI" ? "AI" : "You") + " • " + now
+      const content = document.createElement("div")
+      if (isHtml) content.innerHTML = text
+      else content.textContent = text
+      bubble.appendChild(meta)
+      bubble.appendChild(content)
+      container.appendChild(bubble)
+      chatBox.appendChild(container)
+      scrollBottom()
+    }
+
+    async function sendMessage() {
+      const text = input.value.trim()
+      if (!text) return
+      appendMessage("You", text)
+      input.value = ""
+      btn.disabled = true
+      status.textContent = "Thinking..."
+      try {
+        const res = await fetch("<%= chats_path(format: :json) %>", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRF-Token": csrfToken,
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({ message: text })
+        })
+
+        if (!res.ok) {
+          const err = await res.text()
+          appendMessage("AI", "Error: " + err)
+          status.textContent = ""
+          btn.disabled = false
+          return
+        }
+
+        const data = await res.json()
+        const reply = data.reply || data.message || "No reply"
+        appendMessage("AI", reply, true)
+      } catch (err) {
+        appendMessage("AI", "Network error: " + (err.message || err))
+      } finally {
+        btn.disabled = false
+        status.textContent = ""
+      }
+    }
+
+    btn.addEventListener("click", sendMessage)
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage() }
+    })
+  })();
+</script>

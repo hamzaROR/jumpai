@@ -1,0 +1,29 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: jumpai_agent_development
+  username: myproject_user
+  password: 12345678
+  host: 127.0.0.1
+  port: 5432
+
+
+test:
+  <<: *default
+  database: jumpai_agent_test
+  username: myproject_user
+  password: 12345678
+  host: 127.0.0.1
+  port: 5432
+
+production:
+  <<: *default
+  database: jumpai_agent_production
+  username: myproject_user
+  password: <%= ENV["JUMPAI_AGENT_DATABASE_PASSWORD"] %>
+  host: 127.0.0.1
+  port: 5432
