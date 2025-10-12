@@ -11,7 +11,6 @@ development:
   host: 127.0.0.1
   port: 5432
 
-
 test:
   <<: *default
   database: jumpai_agent_test
@@ -22,8 +21,7 @@ test:
 
 production:
   <<: *default
-  database: jumpai_agent_production
-  username: myproject_user
-  password: <%= ENV["JUMPAI_AGENT_DATABASE_PASSWORD"] %>
-  host: 127.0.0.1
-  port: 5432
+  url: <%= ENV["DATABASE_URL"] %>
+
+cable:
+  <<: *production
