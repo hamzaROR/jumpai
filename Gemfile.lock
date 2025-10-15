@@ -172,7 +172,7 @@ GEM
       base64 (~> 0.2)
       faraday (>= 1.0, < 3.a)
     google-logging-utils (0.2.0)
-    googleauth (1.15.0)
+    googleauth (1.15.1)
       faraday (>= 1.0, < 3.a)
       google-cloud-env (~> 2.2)
       google-logging-utils (~> 0.1)
@@ -527,7 +527,7 @@ DEPENDENCIES
   dotenv-rails (~> 3.1)
   faraday
   google-api-client (~> 0.53.0)
-  googleauth (~> 1.2)
+  googleauth (~> 1.15)
   httparty
   hubspot-api-client (~> 20.0)
   jbuilder
