@@ -82,7 +82,7 @@ gem "sidekiq", "~> 8.0"
 
 gem "redis", "~> 5.4"
 
-gem "dotenv-rails", "~> 3.1"
+gem "dotenv-rails", "~> 3.2"
 
 gem "tailwindcss-rails"
 gem "httparty"
