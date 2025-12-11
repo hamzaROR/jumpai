@@ -67,7 +67,7 @@ end
 gem "devise", "~> 4.9"
 
 gem "omniauth", "~> 2.1"
-gem "omniauth-oauth2", "~> 1.8"
+gem "omniauth-oauth2", "~> 1.9"
 gem "omniauth-google-oauth2", "~> 1.2"
 
 #gem "openai", "~> 0.31.0"
