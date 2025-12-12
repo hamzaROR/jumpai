@@ -78,7 +78,7 @@ gem "neighbor", "~> 0.6.0"
 
 gem "hubspot-api-client", "~> 20.0"
 
-gem "sidekiq", "~> 8.0"
+gem "sidekiq", "~> 8.1"
 
 gem "redis", "~> 5.4"
 
